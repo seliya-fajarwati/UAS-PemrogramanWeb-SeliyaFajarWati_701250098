@@ -1,3 +1,4 @@
+
 <?php
 require_once 'koneksi.php';
 
@@ -22,57 +23,101 @@ if (!$barang) {
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Edit Barang - Seliya Inventory</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
 
-    <h1>Edit Barang</h1>
+<body class="bg-light">
 
-    <form action="edit_aksi.php" method="POST">
+    <nav class="navbar navbar-dark" style="background-color: #198754;">
+        <div class="container">
+            <span class="navbar-brand fw-bold">🌿 Seliya Inventory</span>
+        </div>
+    </nav>
 
-        <input type="hidden" name="id"
-               value="<?= $barang['id']; ?>">
+    <div class="container py-4">
 
-        Kode Barang:<br>
-        <input type="text" name="kode_barang"
-               value="<?= htmlspecialchars($barang['kode_barang']); ?>" required>
-        <br><br>
+        <div class="card border-0 shadow-sm mx-auto" style="max-width: 650px;">
+            <div class="card-body p-4">
 
-        Nama Barang:<br>
-        <input type="text" name="nama_barang"
-               value="<?= htmlspecialchars($barang['nama_barang']); ?>" required>
-        <br><br>
+                <h3 class="text-success fw-bold mb-2">Edit Data Barang</h3>
+                <p class="text-secondary mb-4">
+                    Silakan ubah informasi barang yang ingin diperbarui.
+                </p>
 
-        Kategori:<br>
-        <input type="text" name="kategori"
-               value="<?= htmlspecialchars($barang['kategori']); ?>" required>
-        <br><br>
+                <form action="edit_aksi.php" method="POST">
 
-        Stok:<br>
-        <input type="number" name="stok"
-               value="<?= $barang['stok']; ?>" min="0" required>
-        <br><br>
+                    <input type="hidden" name="id"
+                           value="<?= $barang['id']; ?>">
 
-        Harga:<br>
-        <input type="number" name="harga"
-               value="<?= $barang['harga']; ?>" min="0" required>
-        <br><br>
+                    <div class="mb-3">
+                        <label class="form-label">Kode Barang</label>
+                        <input type="text" name="kode_barang"
+                               class="form-control"
+                               value="<?= htmlspecialchars($barang['kode_barang']); ?>" required>
+                    </div>
 
-        Kondisi:<br>
-        <select name="kondisi" required>
-            <option value="Baik" <?= $barang['kondisi'] == 'Baik' ? 'selected' : ''; ?>>Baik</option>
-            <option value="Rusak" <?= $barang['kondisi'] == 'Rusak' ? 'selected' : ''; ?>>Rusak</option>
-        </select>
-        <br><br>
+                    <div class="mb-3">
+                        <label class="form-label">Nama Barang</label>
+                        <input type="text" name="nama_barang"
+                               class="form-control"
+                               value="<?= htmlspecialchars($barang['nama_barang']); ?>" required>
+                    </div>
 
-        <button type="submit">Simpan Perubahan</button>
+                    <div class="mb-3">
+                        <label class="form-label">Kategori</label>
+                        <input type="text" name="kategori"
+                               class="form-control"
+                               value="<?= htmlspecialchars($barang['kategori']); ?>" required>
+                    </div>
 
-    </form>
+                    <div class="mb-3">
+                        <label class="form-label">Stok</label>
+                        <input type="number" name="stok"
+                               class="form-control"
+                               value="<?= $barang['stok']; ?>" min="0" required>
+                    </div>
 
-    <br>
-    <a href="index.php">Kembali</a>
+                    <div class="mb-3">
+                        <label class="form-label">Harga</label>
+                        <input type="number" name="harga"
+                               class="form-control"
+                               value="<?= $barang['harga']; ?>" min="0" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Kondisi Barang</label>
+                        <select name="kondisi" class="form-select" required>
+                            <option value="Baik" <?= $barang['kondisi'] == 'Baik' ? 'selected' : ''; ?>>Baik</option>
+                            <option value="Rusak" <?= $barang['kondisi'] == 'Rusak' ? 'selected' : ''; ?>>Rusak</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            Simpan Perubahan
+                        </button>
+
+                        <a href="index.php" class="btn btn-outline-secondary">
+                            Kembali
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <footer class="text-center text-secondary mt-4">
+            <small> Seliya Inventory | Dibuat oleh Seliya Fajar Wati</small>
+        </footer>
+
+    </div>
 
 </body>
 </html>
