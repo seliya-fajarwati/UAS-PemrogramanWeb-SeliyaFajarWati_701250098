@@ -18,7 +18,7 @@ $hasil = $dataBarang->tampilBarang();
 
     <h1>Seliya Inventory</h1>
     <h3>Sistem Pengelolaan Inventaris Barang</h3>
-
+    <p>Aplikasi untuk mengelola data inventaris barang.</p>
     <hr>
 
     <h2>Daftar Inventaris Barang</h2>
