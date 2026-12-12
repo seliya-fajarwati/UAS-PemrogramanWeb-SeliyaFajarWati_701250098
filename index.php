@@ -90,7 +90,9 @@ $jumlahBarang = mysqli_num_rows($hasil);
         ?>
 
     </table>
-
+    <p style="text-align:center;">
+       Seliya Inventory
+    </P>
 </body>
 </html>
 
