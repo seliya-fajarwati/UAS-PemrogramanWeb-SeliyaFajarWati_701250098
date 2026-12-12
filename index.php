@@ -17,7 +17,6 @@ $jumlahBarang = mysqli_num_rows($data);
     <title>Seliya Inventory</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-</head>
 <body  class="bg-light">
 
 <nav class="navbar navbar-dark" style="background-color:#198754">
@@ -80,5 +79,9 @@ $jumlahBarang = mysqli_num_rows($data);
     ?>
 </table>
 
+<footer class="text-center text-secondary mt-4">
+    <small>Seliya Inventory | Dibuat oleh Seliya Fajar Wati</small>
+</footer>
+</div>
 </body>
 </html>
