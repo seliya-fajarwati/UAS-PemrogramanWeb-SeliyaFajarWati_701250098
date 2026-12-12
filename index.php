@@ -6,6 +6,7 @@ require_once 'barang.php';
 
 $dataBarang = new Barang($koneksi);
 $hasil = $dataBarang->tampilBarang();
+$jumlahBarang = mysqli_num_rows($hasil);
 
 ?>
 
@@ -23,6 +24,7 @@ $hasil = $dataBarang->tampilBarang();
     <hr>
 
     <h2>Daftar Inventaris Barang</h2>
+    <p>Jumlah seluruh barang: <?= $jumlahBarang; ?> barang</p>
     <a href="tambah.php">+ Tambah Barang</a>
 <br><br>
 
