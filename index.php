@@ -11,21 +11,34 @@ $jumlahBarang = mysqli_num_rows($data);
 <!DOCTYPE html>
 <html>
 <head>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Seliya Inventory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+</head>
+<body  class="bg-light">
 
-<h1>Seliya Inventory</h1>
-<h3>Sistem Pengelolaan Inventaris Barang</h3>
+<nav class="navbar navbar-dark" style="background-color:#198754">
+    <div class="container">
+        <span class="navbar-brand fw-bold">Seliya Inventory</span>
+    </div>
+</nav>
+<div class="container py-4">
+    <div class="bg-white rounded p-4 shadow-sm mb-4">
+        <h2 class="text-success">Sistem Pengelolaan Inventaris Barang</h2>
+    </div>
 <p>Jumlah Seluruh Barang: <?= $jumlahBarang; ?> Barang</p>
 
 <hr>
 
 <h2>Daftar Inventaris Barang</h2>
-<a href="tambah.php">+ Tambah Barang</a>
+<a href="tambah.php" class="btn btn-success mb-3">+ Tambah Barang</a>
 <br><br>
 
-<table border="1" cellpadding="10">
+<table class="table table-hover table-bordered align-middle">
+    <thead class="table-success">
     <tr>
         <th>No</th>
         <th>Kode Barang</th>
@@ -36,7 +49,7 @@ $jumlahBarang = mysqli_num_rows($data);
         <th>Kondisi</th>
         <th>Aksi</th>
     </tr>
-
+    </thead>
     <?php
     $no = 1;
     if (mysqli_num_rows($data) > 0) {
