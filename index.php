@@ -34,6 +34,7 @@ $jumlahBarang = mysqli_num_rows($data);
 <hr>
 
 <h2>Daftar Inventaris Barang</h2>
+<p>Dibuat oleh: Seliya Fajar Wati</p>
 <a href="tambah.php" class="btn btn-success mb-3">+ Tambah Barang</a>
 <br><br>
 
