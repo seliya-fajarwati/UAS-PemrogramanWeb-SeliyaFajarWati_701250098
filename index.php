@@ -5,6 +5,7 @@ require_once 'barang.php';
 
 $dataBarang = new Barang($koneksi);
 $data = $dataBarang->tampilBarang();
+$jumlahBarang = mysqli_num_rows($data);
 ?>
 
 <!DOCTYPE html>
@@ -16,6 +17,7 @@ $data = $dataBarang->tampilBarang();
 
 <h1>Seliya Inventory</h1>
 <h3>Sistem Pengelolaan Inventaris Barang</h3>
+<p>Jumlah Seluruh Barang: <?= $jumlahBarang; ?> Barang</p>
 
 <hr>
 
